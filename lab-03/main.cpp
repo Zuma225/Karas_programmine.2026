@@ -128,7 +128,7 @@ int main()
         {
             if (copy[j] > copy[j + 1])
             {
-                // Обмен через XOR — никакой переменной tmp
+                // Обмен через XOR
                 copy[j]     = copy[j] ^ copy[j + 1];
                 copy[j + 1] = copy[j] ^ copy[j + 1];
                 copy[j]     = copy[j] ^ copy[j + 1];
