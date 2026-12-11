@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.16)
+project(lab07 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable(lab07 main.cpp)
+
+# Копируем input.txt рядом с бинарником при сборке
+add_custom_command(TARGET lab07 POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_CURRENT_SOURCE_DIR}/input.txt
+        $<TARGET_FILE_DIR:lab07>/input.txt
+)
