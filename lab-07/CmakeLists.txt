@@ -6,6 +6,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(lab07 main.cpp)
 
+if(MSVC)
+    target_compile_options(lab07 PRIVATE /W4)
+else()
+    target_compile_options(lab07 PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
 # Копируем input.txt рядом с бинарником при сборке
 add_custom_command(TARGET lab07 POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
